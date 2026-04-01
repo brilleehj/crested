@@ -1,0 +1,788 @@
+import React from "react";
+import { motion } from "framer-motion";
+import {
+  Leaf,
+  ShieldCheck,
+  Droplets,
+  Package,
+  CheckCircle2,
+  ChevronRight,
+  Star,
+  FlaskConical,
+  Heart,
+  Sparkles,
+  BadgeCheck,
+  ShoppingBag,
+  Clock3,
+  Instagram,
+  Mail,
+  Phone,
+  Menu,
+  ArrowRight,
+  PawPrint,
+} from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 28 },
+  visible: { opacity: 1, y: 0 },
+};
+
+const trustBadges = [
+  "크레스티드 게코 전용 설계",
+  "액상 완제품 중심",
+  "스틱형 개별 포장",
+  "위생적 급여 경험",
+];
+
+const features = [
+  {
+    icon: Droplets,
+    title: "바로 급여 가능한 액상 타입",
+    description:
+      "물과 혼합하는 과정 없이 바로 사용할 수 있어 준비 시간을 줄이고 급여 경험을 단순화합니다.",
+  },
+  {
+    icon: Package,
+    title: "개별 포장으로 위생성 강화",
+    description:
+      "필요한 만큼만 사용하기 좋은 구조로 보관과 관리 부담을 줄이는 방향의 포맷입니다.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "일관된 급여 경험 지향",
+    description:
+      "사육자마다 달라지기 쉬운 농도 편차를 줄이고 보다 예측 가능한 급여 경험을 전달합니다.",
+  },
+  {
+    icon: Heart,
+    title: "초보자도 이해하기 쉬운 브랜드",
+    description:
+      "복잡한 준비보다 사용성을 먼저 고려해 입문자에게도 설명이 쉬운 구조를 목표로 합니다.",
+  },
+];
+
+const comparison = [
+  {
+    label: "기존 분말형",
+    points: [
+      "매 급여 시 물과 혼합 필요",
+      "급여자마다 농도 편차 가능",
+      "도구 세척과 위생 관리 번거로움",
+      "준비 시간이 상대적으로 길 수 있음",
+    ],
+  },
+  {
+    label: "크레의식탁",
+    points: [
+      "바로 짜서 급여 가능한 액상형 경험",
+      "간편한 사용 방식으로 급여 흐름 단순화",
+      "개별 포장 기반 위생 관리 편의성",
+      "입문자도 이해하기 쉬운 제품 메시지",
+    ],
+  },
+];
+
+const products = [
+  {
+    name: "크레의식탁 오리지널",
+    sub: "가장 기본이 되는 메인 제품",
+    tag: "BEST",
+    price: "가격 표기 영역",
+    description:
+      "브랜드의 핵심 정체성을 가장 직관적으로 보여주는 대표 라인입니다. 간편함과 위생성, 전용 설계를 중심 가치로 제안합니다.",
+    bullets: ["대표 SKU", "브랜드 입문용", "메인 노출 추천"],
+  },
+  {
+    name: "크레의식탁 스틱형",
+    sub: "휴대성과 사용 편의성을 강화한 타입",
+    tag: "STICK",
+    price: "가격 표기 영역",
+    description:
+      "필요한 양만 빠르게 사용할 수 있어 박람회, 초보 사육자, 다두 사육 환경에 어울리는 방향의 제품 시안입니다.",
+    bullets: ["개별 포장", "위생 관리 편의", "재구매 유도형"],
+  },
+  {
+    name: "기능 확장 라인",
+    sub: "성장기·브리딩기·기능성 라인업 확장",
+    tag: "COMING",
+    price: "출시 예정",
+    description:
+      "브랜드 확장성과 투자자 설득력을 동시에 보여주기 위한 미래 라인업 섹션입니다. 기능 세분화 메시지에 적합합니다.",
+    bullets: ["라인업 확장", "브랜드 성장 스토리", "향후 카테고리화"],
+  },
+];
+
+const stats = [
+  { value: "Liquid", label: "액상 완제품 중심" },
+  { value: "Stick", label: "개별 포장 포맷" },
+  { value: "Easy", label: "간편 급여 경험" },
+  { value: "Clean", label: "위생 관리 편의" },
+];
+
+const steps = [
+  {
+    no: "01",
+    title: "개봉 후 바로 준비",
+    text: "별도 계량과 혼합 없이 제품을 열고 급여 준비를 시작할 수 있는 흐름을 상정했습니다.",
+  },
+  {
+    no: "02",
+    title: "급여 접시에 간편하게 사용",
+    text: "스푼이나 접시에 덜어주는 형태로 사용 동선을 짧게 만드는 것이 핵심입니다.",
+  },
+  {
+    no: "03",
+    title: "남은 제품은 깔끔하게 관리",
+    text: "개별 포장 및 사용량 관리 중심의 구조로 보관 편의성과 위생성을 함께 노립니다.",
+  },
+];
+
+const reviewCards = [
+  {
+    name: "박람회 방문 고객",
+    title: "제품 콘셉트가 한눈에 들어옵니다",
+    body:
+      "분말형보다 훨씬 직관적이라는 인상을 받았습니다. 초보자에게 설명할 때도 액상형이라는 점이 바로 이해됩니다.",
+  },
+  {
+    name: "다두 사육자",
+    title: "준비 시간이 줄어들 것 같아요",
+    body:
+      "사료 자체보다도 급여 준비와 정리가 문제였는데, 스틱형과 액상형 조합은 운영 효율 면에서 장점이 커 보입니다.",
+  },
+  {
+    name: "브랜드 관심 고객",
+    title: "전용 제품이라는 메시지가 명확합니다",
+    body:
+      "크레스티드 게코 전용이라는 포지셔닝이 분명해서 브랜드가 더 전문적으로 느껴졌습니다.",
+  },
+];
+
+const faq = [
+  {
+    q: "크레의식탁은 어떤 브랜드인가요?",
+    a: "크레스티드 게코를 위한 액상형 슈퍼푸드 브랜드 콘셉트를 중심으로, 간편한 급여 경험과 위생성을 강조하는 홈페이지 시안입니다.",
+  },
+  {
+    q: "기존 분말형 제품과 무엇이 다른가요?",
+    a: "물과의 혼합 과정 없이 바로 급여 흐름으로 연결되는 점, 그리고 개별 포장 중심의 위생 관리 편의성이 핵심 차별 포인트입니다.",
+  },
+  {
+    q: "누가 사용하면 좋나요?",
+    a: "입문 사육자, 다두 사육자, 박람회 구매 고객, 선물용 수요 등 간편함을 중시하는 고객층에 잘 맞는 구조입니다.",
+  },
+  {
+    q: "이 페이지는 실제 판매용인가요?",
+    a: "현재는 브랜드 홈페이지 시안이며, 이후 스마트스토어·자사몰·문의 폼·실제 제품 이미지 연결 구조로 확장 가능합니다.",
+  },
+];
+
+function SectionTitle({ eyebrow, title, description, align = "left" }) {
+  return (
+    <div className={align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
+      <div className="mb-3 inline-flex rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+        {eyebrow}
+      </div>
+      <h2 className="text-3xl font-black tracking-tight text-slate-950 md:text-5xl">
+        {title}
+      </h2>
+      <p className="mt-4 text-base leading-8 text-slate-600 md:text-lg">
+        {description}
+      </p>
+    </div>
+  );
+}
+
+function MockPack() {
+  return (
+    <div className="relative mx-auto h-[500px] w-full max-w-[520px]">
+      <motion.div
+        initial={{ opacity: 0, y: 20, rotate: -7 }}
+        animate={{ opacity: 1, y: 0, rotate: -7 }}
+        transition={{ duration: 0.6 }}
+        className="absolute left-2 top-28 h-72 w-40 rounded-[2rem] border border-emerald-200 bg-gradient-to-b from-emerald-300 via-emerald-400 to-lime-300 p-4 shadow-2xl shadow-emerald-200/60"
+      >
+        <div className="rounded-[1.3rem] bg-white/20 p-3 text-white backdrop-blur">
+          <div className="text-[11px] font-semibold tracking-[0.2em] opacity-90">CRE TABLE</div>
+          <div className="mt-2 text-2xl font-black leading-tight">오리지널</div>
+          <div className="mt-3 text-xs leading-5 opacity-95">Crested Gecko Liquid Superfood</div>
+        </div>
+        <div className="mt-5 flex items-center gap-2 text-xs font-semibold text-white/90">
+          <Droplets className="h-4 w-4" /> Liquid Type
+        </div>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.65, delay: 0.05 }}
+        className="absolute left-1/2 top-8 z-10 h-[360px] w-[250px] -translate-x-1/2 rounded-[2.5rem] border border-emerald-100 bg-gradient-to-b from-white via-emerald-50 to-lime-50 p-5 shadow-2xl shadow-emerald-100/80"
+      >
+        <div className="rounded-[2rem] bg-gradient-to-br from-emerald-500 to-lime-400 p-5 text-white">
+          <div className="text-xs font-semibold tracking-[0.25em] opacity-90">CRE TABLE</div>
+          <div className="mt-4 text-4xl font-black">크레의식탁</div>
+          <div className="mt-3 text-sm leading-6 text-white/90">
+            먹이 준비는 더 간단하게, 급여 경험은 더 안정적으로.
+          </div>
+          <div className="mt-5 inline-flex rounded-full bg-white/20 px-3 py-1 text-xs font-semibold">
+            Liquid Formula
+          </div>
+        </div>
+
+        <div className="mt-5 grid grid-cols-2 gap-3 text-xs">
+          <div className="rounded-2xl bg-white p-3 shadow-sm">
+            <div className="font-bold text-slate-900">간편함</div>
+            <div className="mt-1 text-slate-500">No Mix</div>
+          </div>
+          <div className="rounded-2xl bg-white p-3 shadow-sm">
+            <div className="font-bold text-slate-900">위생성</div>
+            <div className="mt-1 text-slate-500">Stick Type</div>
+          </div>
+        </div>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 20, rotate: 8 }}
+        animate={{ opacity: 1, y: 0, rotate: 8 }}
+        transition={{ duration: 0.7, delay: 0.08 }}
+        className="absolute right-3 top-36 h-72 w-40 rounded-[2rem] border border-amber-200 bg-gradient-to-b from-amber-200 via-orange-200 to-yellow-200 p-4 shadow-2xl shadow-amber-100/70"
+      >
+        <div className="rounded-[1.3rem] bg-white/40 p-3 text-slate-800 backdrop-blur">
+          <div className="text-[11px] font-semibold tracking-[0.2em] opacity-80">CRE TABLE</div>
+          <div className="mt-2 text-2xl font-black leading-tight">스틱형</div>
+          <div className="mt-3 text-xs leading-5 opacity-80">Portable & Hygienic</div>
+        </div>
+        <div className="mt-5 flex items-center gap-2 text-xs font-semibold text-slate-700">
+          <Package className="h-4 w-4" /> Single Pack
+        </div>
+      </motion.div>
+
+      <div className="absolute -left-1 top-10 h-24 w-24 rounded-full bg-emerald-200/40 blur-2xl" />
+      <div className="absolute bottom-6 right-0 h-24 w-24 rounded-full bg-amber-200/40 blur-2xl" />
+    </div>
+  );
+}
+
+export default function CreTableHomepage() {
+  return (
+    <div className="min-h-screen bg-white text-slate-900">
+      <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/85 backdrop-blur">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 md:px-6">
+          <a href="#top" className="flex items-center gap-3">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-500 text-white shadow-sm">
+              <Leaf className="h-5 w-5" />
+            </div>
+            <div>
+              <div className="text-lg font-black">크레의식탁</div>
+              <div className="text-xs text-slate-500">Crested Gecko Liquid Superfood</div>
+            </div>
+          </a>
+
+          <nav className="hidden items-center gap-6 md:flex">
+            <a href="#about" className="text-sm text-slate-600 hover:text-slate-950">브랜드 소개</a>
+            <a href="#products" className="text-sm text-slate-600 hover:text-slate-950">제품</a>
+            <a href="#features" className="text-sm text-slate-600 hover:text-slate-950">특징</a>
+            <a href="#reviews" className="text-sm text-slate-600 hover:text-slate-950">후기</a>
+            <a href="#faq" className="text-sm text-slate-600 hover:text-slate-950">FAQ</a>
+          </nav>
+
+          <div className="hidden items-center gap-3 md:flex">
+            <Button variant="outline" className="rounded-2xl" asChild>
+              <a href="#contact">도입 문의</a>
+            </Button>
+            <Button className="rounded-2xl" asChild>
+              <a href="#products">제품 보기</a>
+            </Button>
+          </div>
+
+          <button className="md:hidden">
+            <Menu className="h-5 w-5" />
+          </button>
+        </div>
+      </header>
+
+      <main id="top">
+        <section className="border-b border-slate-200 bg-white">
+          <div className="mx-auto grid max-w-7xl gap-3 px-4 py-4 md:grid-cols-4 md:px-6">
+            {trustBadges.map((item) => (
+              <div key={item} className="flex items-center gap-2 rounded-2xl bg-slate-50 px-4 py-3 text-sm text-slate-700">
+                <BadgeCheck className="h-4 w-4 text-emerald-600" />
+                <span>{item}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="relative overflow-hidden">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(16,185,129,0.18),_transparent_30%),radial-gradient(circle_at_bottom_right,_rgba(250,204,21,0.18),_transparent_28%)]" />
+          <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 md:grid-cols-[1.05fr_0.95fr] md:px-6 md:py-24">
+            <motion.div
+              initial="hidden"
+              animate="visible"
+              variants={fadeUp}
+              transition={{ duration: 0.5 }}
+            >
+              <Badge className="mb-5 rounded-full bg-emerald-100 px-3 py-1 text-emerald-800 hover:bg-emerald-100">
+                크레스티드 게코 전용 액상 슈퍼푸드 브랜드
+              </Badge>
+              <h1 className="max-w-2xl text-4xl font-black tracking-tight text-slate-950 md:text-6xl md:leading-[1.05]">
+                먹이 준비는
+                <br />
+                더 간단하게,
+                <br />
+                브랜드 인상은 더 선명하게.
+              </h1>
+              <p className="mt-6 max-w-xl text-base leading-8 text-slate-600 md:text-lg">
+                크레의식탁은 크레스티드 게코를 위한 액상형 슈퍼푸드 브랜드입니다.
+                분말을 물에 섞는 번거로움을 줄이고, 위생성과 일관된 급여 경험을 직관적으로 전달하는 홈페이지 구조를 담았습니다.
+              </p>
+
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button size="lg" className="rounded-2xl px-6" asChild>
+                  <a href="#products">
+                    제품 라인업 보기
+                    <ChevronRight className="ml-1 h-4 w-4" />
+                  </a>
+                </Button>
+                <Button size="lg" variant="outline" className="rounded-2xl px-6" asChild>
+                  <a href="#contact">구매/제휴 문의</a>
+                </Button>
+              </div>
+
+              <div className="mt-10 grid max-w-2xl grid-cols-2 gap-4 md:grid-cols-4">
+                {stats.map((item) => (
+                  <div key={item.label} className="rounded-[1.5rem] border border-slate-200 bg-white/80 p-4 shadow-sm">
+                    <div className="text-xl font-black text-slate-950">{item.value}</div>
+                    <div className="mt-1 text-xs leading-5 text-slate-500">{item.label}</div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.55 }}
+            >
+              <MockPack />
+            </motion.div>
+          </div>
+        </section>
+
+        <section className="bg-slate-950 py-6 text-white">
+          <div className="mx-auto grid max-w-7xl gap-4 px-4 md:grid-cols-4 md:px-6">
+            {[
+              ["브랜드 메시지", "크레스티드 게코 전용 포지셔닝"],
+              ["제품 형태", "액상 완제품 + 스틱형 제안"],
+              ["핵심 가치", "간편함 / 위생성 / 일관성"],
+              ["전환 유도", "문의 및 구매 CTA 중심 구조"],
+            ].map(([title, desc]) => (
+              <div key={title} className="rounded-2xl border border-white/10 bg-white/5 px-4 py-4">
+                <div className="text-sm font-semibold text-emerald-300">{title}</div>
+                <div className="mt-1 text-sm text-white/75">{desc}</div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="about" className="mx-auto max-w-7xl px-4 py-20 md:px-6">
+          <div className="grid gap-10 md:grid-cols-[0.95fr_1.05fr] md:items-start">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              variants={fadeUp}
+              transition={{ duration: 0.45 }}
+            >
+              <SectionTitle
+                eyebrow="Brand Positioning"
+                title="기존 분말형의 불편을 줄이는 브랜드 스토리"
+                description="방문자가 제품 차이를 빠르게 이해할 수 있도록 기존 분말형과의 사용 경험 차이를 명확하게 보여주는 섹션입니다."
+              />
+            </motion.div>
+
+            <div className="grid gap-5 md:grid-cols-2">
+              {comparison.map((item, idx) => (
+                <motion.div
+                  key={item.label}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, amount: 0.2 }}
+                  variants={fadeUp}
+                  transition={{ duration: 0.45, delay: idx * 0.05 }}
+                >
+                  <Card className={`h-full rounded-[2rem] border-0 shadow-sm ${idx === 0 ? "bg-slate-50" : "bg-emerald-50"}`}>
+                    <CardContent className="p-7">
+                      <div className="text-sm font-semibold text-slate-500">비교 포인트</div>
+                      <h3 className="mt-2 text-2xl font-black text-slate-950">{item.label}</h3>
+                      <div className="mt-6 space-y-3">
+                        {item.points.map((point) => (
+                          <div key={point} className="flex items-start gap-3 rounded-2xl bg-white/80 p-3">
+                            <CheckCircle2 className={`mt-0.5 h-5 w-5 ${idx === 0 ? "text-slate-500" : "text-emerald-600"}`} />
+                            <p className="text-sm leading-6 text-slate-700">{point}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="products" className="bg-slate-50 py-20">
+          <div className="mx-auto max-w-7xl px-4 md:px-6">
+            <SectionTitle
+              eyebrow="Product Lineup"
+              title="판매 페이지처럼 보이도록 정리한 제품 카드 영역"
+              description="실제 쇼핑몰로 확장하기 전에도 브랜드 메인에서 제품 구조와 구매 동선을 보여줄 수 있도록 카드형 레이아웃으로 구성했습니다."
+            />
+
+            <div className="mt-10 grid gap-5 lg:grid-cols-3">
+              {products.map((product, idx) => (
+                <motion.div
+                  key={product.name}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, amount: 0.2 }}
+                  variants={fadeUp}
+                  transition={{ duration: 0.45, delay: idx * 0.05 }}
+                >
+                  <Card className="group h-full rounded-[2rem] border-0 bg-white shadow-sm ring-1 ring-slate-200 transition hover:-translate-y-1 hover:shadow-xl">
+                    <CardContent className="p-6">
+                      <div className="flex items-start justify-between gap-4">
+                        <div>
+                          <div className="text-sm text-slate-500">{product.sub}</div>
+                          <h3 className="mt-2 text-2xl font-black text-slate-950">{product.name}</h3>
+                        </div>
+                        <div className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-700">
+                          {product.tag}
+                        </div>
+                      </div>
+
+                      <div className="mt-5 rounded-[1.75rem] bg-gradient-to-br from-emerald-100 via-white to-amber-50 p-5">
+                        <div className="flex h-48 items-center justify-center rounded-[1.5rem] border border-dashed border-emerald-200 bg-white/70 text-center text-sm text-slate-500">
+                          실제 제품 사진 또는 패키지 렌더링 영역
+                        </div>
+                      </div>
+
+                      <div className="mt-5 text-xl font-black text-slate-950">{product.price}</div>
+                      <p className="mt-3 text-sm leading-7 text-slate-600">{product.description}</p>
+
+                      <div className="mt-5 flex flex-wrap gap-2">
+                        {product.bullets.map((bullet) => (
+                          <div key={bullet} className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+                            {bullet}
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="mt-6 flex gap-3">
+                        <Button className="rounded-2xl flex-1">
+                          구매하기
+                        </Button>
+                        <Button variant="outline" className="rounded-2xl flex-1">
+                          상세보기
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="features" className="mx-auto max-w-7xl px-4 py-20 md:px-6">
+          <SectionTitle
+            eyebrow="Core Features"
+            title="간편함과 위생성, 그리고 전용 설계를 전달하는 핵심 포인트"
+            description="브랜드 메인페이지에서 가장 중요하게 읽히는 기능 메시지를 카드 단위로 분해해 방문자가 빠르게 이해할 수 있도록 구성했습니다."
+          />
+
+          <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+            {features.map((feature, idx) => {
+              const Icon = feature.icon;
+              return (
+                <motion.div
+                  key={feature.title}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, amount: 0.2 }}
+                  variants={fadeUp}
+                  transition={{ duration: 0.45, delay: idx * 0.05 }}
+                >
+                  <Card className="h-full rounded-[2rem] border-0 bg-slate-50 shadow-none">
+                    <CardContent className="p-6">
+                      <div className="mb-5 inline-flex rounded-2xl bg-emerald-100 p-3 text-emerald-700">
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      <h3 className="text-xl font-black text-slate-950">{feature.title}</h3>
+                      <p className="mt-3 text-sm leading-7 text-slate-600">{feature.description}</p>
+                    </CardContent>
+                  </Card>
+                </motion.div>
+              );
+            })}
+          </div>
+        </section>
+
+        <section className="bg-gradient-to-br from-emerald-50 via-white to-amber-50 py-20">
+          <div className="mx-auto max-w-7xl px-4 md:px-6">
+            <div className="grid gap-10 md:grid-cols-[1fr_0.95fr] md:items-center">
+              <div>
+                <SectionTitle
+                  eyebrow="Feeding Flow"
+                  title="복잡하지 않은 급여 흐름을 한눈에 보여주는 방법"
+                  description="구매 직전 고객은 제품 성분보다 먼저 사용 장면을 상상합니다. 그래서 홈페이지에서는 급여 단계가 바로 보이는 구조가 전환에 유리합니다."
+                />
+              </div>
+              <div className="grid gap-4">
+                {steps.map((step, idx) => (
+                  <motion.div
+                    key={step.no}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, amount: 0.2 }}
+                    variants={fadeUp}
+                    transition={{ duration: 0.45, delay: idx * 0.05 }}
+                  >
+                    <Card className="rounded-[1.75rem] border-0 bg-white shadow-sm">
+                      <CardContent className="flex gap-4 p-6">
+                        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-emerald-500 text-lg font-black text-white">
+                          {step.no}
+                        </div>
+                        <div>
+                          <h3 className="text-xl font-black text-slate-950">{step.title}</h3>
+                          <p className="mt-2 text-sm leading-7 text-slate-600">{step.text}</p>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="reviews" className="mx-auto max-w-7xl px-4 py-20 md:px-6">
+          <SectionTitle
+            eyebrow="Customer Voice"
+            title="후기 섹션이 들어가면 메인페이지의 설득력이 올라갑니다"
+            description="현재는 예시 문구가 들어가 있지만, 실제 박람회 피드백이나 구매 후기 캡처 이미지로 바꾸면 훨씬 강한 신뢰 요소가 됩니다."
+            align="center"
+          />
+
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {reviewCards.map((item, idx) => (
+              <motion.div
+                key={item.title}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.2 }}
+                variants={fadeUp}
+                transition={{ duration: 0.45, delay: idx * 0.05 }}
+              >
+                <Card className="h-full rounded-[2rem] border-0 bg-white shadow-sm ring-1 ring-slate-200">
+                  <CardContent className="p-6">
+                    <div className="mb-4 flex gap-1 text-amber-500">
+                      <Star className="h-4 w-4 fill-current" />
+                      <Star className="h-4 w-4 fill-current" />
+                      <Star className="h-4 w-4 fill-current" />
+                      <Star className="h-4 w-4 fill-current" />
+                      <Star className="h-4 w-4 fill-current" />
+                    </div>
+                    <h3 className="text-lg font-black text-slate-950">{item.title}</h3>
+                    <p className="mt-3 text-sm leading-7 text-slate-600">{item.body}</p>
+                    <div className="mt-5 text-sm font-semibold text-slate-800">{item.name}</div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </section>
+
+        <section className="bg-slate-950 py-20 text-white">
+          <div className="mx-auto grid max-w-7xl gap-8 px-4 md:grid-cols-[1fr_1fr] md:px-6">
+            <div>
+              <div className="mb-3 inline-flex rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-emerald-300">
+                Brand Mood
+              </div>
+              <h2 className="text-3xl font-black tracking-tight md:text-5xl">
+                크레의식탁은 단순한 제품이 아니라
+                <br />
+                사육 경험을 더 쉽게 만드는 브랜드입니다.
+              </h2>
+              <p className="mt-5 max-w-2xl text-base leading-8 text-white/75">
+                메인페이지에는 제품 정보만이 아니라 브랜드 철학과 사용 경험, 그리고 구매 이후의 기대감을 함께 담아야 합니다. 이 구간은 투자자용, 파트너용, 소비자용 메시지를 모두 아우를 수 있도록 설계했습니다.
+              </p>
+            </div>
+
+            <div className="grid gap-4">
+              {[
+                [Sparkles, "브랜드 인상", "전용 제품이라는 메시지를 시각적으로 더 또렷하게 전달"],
+                [ShoppingBag, "판매 전환", "제품 카드와 CTA 버튼으로 구매 행동 유도"],
+                [PawPrint, "타깃 적합성", "크레스티드 게코 사육자에게 바로 이해되는 구조"],
+                [Clock3, "운영 효율", "향후 쇼핑몰·문의 폼·SNS 연결까지 확장 용이"],
+              ].map(([Icon, title, desc]) => (
+                <div key={title} className="rounded-[1.75rem] border border-white/10 bg-white/5 p-5">
+                  <div className="flex items-start gap-4">
+                    <div className="rounded-2xl bg-white/10 p-3 text-emerald-300">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <div className="text-lg font-black text-white">{title}</div>
+                      <div className="mt-1 text-sm leading-7 text-white/70">{desc}</div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="faq" className="bg-slate-50 py-20">
+          <div className="mx-auto max-w-5xl px-4 md:px-6">
+            <SectionTitle
+              eyebrow="FAQ"
+              title="자주 묻는 질문"
+              description="메인페이지에서 기본 안내 역할을 하는 질문들을 정리해 신뢰도를 높였습니다."
+              align="center"
+            />
+
+            <div className="mt-10 grid gap-4">
+              {faq.map((item, idx) => (
+                <motion.div
+                  key={item.q}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, amount: 0.2 }}
+                  variants={fadeUp}
+                  transition={{ duration: 0.4, delay: idx * 0.04 }}
+                >
+                  <Card className="rounded-[1.75rem] border-0 bg-white shadow-sm">
+                    <CardContent className="p-6">
+                      <h3 className="text-lg font-black text-slate-950">{item.q}</h3>
+                      <p className="mt-3 text-sm leading-7 text-slate-600">{item.a}</p>
+                    </CardContent>
+                  </Card>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="mx-auto max-w-7xl px-4 py-20 md:px-6">
+          <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
+            <div className="rounded-[2.5rem] bg-gradient-to-r from-emerald-500 via-emerald-500 to-lime-400 p-8 text-white shadow-xl md:p-12">
+              <div className="text-sm font-semibold opacity-90">Start With Cre Table</div>
+              <h2 className="mt-3 text-3xl font-black tracking-tight md:text-5xl">
+                스마트스토어, 인스타그램,
+                <br />
+                실제 제품 사진만 붙이면
+                <br />
+                바로 더 강해집니다.
+              </h2>
+              <p className="mt-5 max-w-2xl text-sm leading-7 text-white/90 md:text-base">
+                현재 시안은 브랜드 홈페이지의 뼈대를 잡아둔 상태입니다. 이후 실제 상품 링크, 제품 상세 이미지, 후기 캡처, 박람회 현장 사진을 연결하면 판매형 메인페이지로 빠르게 완성도를 높일 수 있습니다.
+              </p>
+
+              <div className="mt-8 grid gap-3 text-sm text-white/90">
+                <div className="flex items-center gap-3 rounded-2xl bg-white/10 px-4 py-3">
+                  <Instagram className="h-4 w-4" /> 인스타그램 링크 연결 가능
+                </div>
+                <div className="flex items-center gap-3 rounded-2xl bg-white/10 px-4 py-3">
+                  <ShoppingBag className="h-4 w-4" /> 스마트스토어 구매 버튼 연결 가능
+                </div>
+                <div className="flex items-center gap-3 rounded-2xl bg-white/10 px-4 py-3">
+                  <Sparkles className="h-4 w-4" /> 실제 패키지 이미지·상세페이지 연동 가능
+                </div>
+              </div>
+            </div>
+
+            <Card className="rounded-[2.5rem] border-0 bg-white shadow-sm ring-1 ring-slate-200">
+              <CardContent className="p-8 md:p-10">
+                <div className="text-sm font-semibold text-emerald-700">Contact Form</div>
+                <h3 className="mt-2 text-2xl font-black text-slate-950">문의 남기기</h3>
+                <p className="mt-3 text-sm leading-7 text-slate-600">
+                  현재는 시안용 폼입니다. 실제 운영 시 구글폼, 네이버폼, 자사몰 문의 시스템 등으로 연결 가능합니다.
+                </p>
+
+                <div className="mt-6 grid gap-4">
+                  <Input placeholder="이름 또는 업체명" className="h-12 rounded-2xl border-slate-200" />
+                  <Input placeholder="연락처 또는 이메일" className="h-12 rounded-2xl border-slate-200" />
+                  <Textarea placeholder="문의 내용을 입력해주세요" className="min-h-[130px] rounded-2xl border-slate-200" />
+                  <Button className="h-12 rounded-2xl text-base font-semibold">
+                    문의 접수하기
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Button>
+                </div>
+
+                <div className="mt-6 grid gap-3 text-sm text-slate-600">
+                  <div className="flex items-center gap-2">
+                    <Mail className="h-4 w-4 text-emerald-600" /> 이메일 영역 추가 가능
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Phone className="h-4 w-4 text-emerald-600" /> 고객센터 연락처 연결 가능
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-7xl px-4 pb-20 md:px-6">
+          <div className="rounded-[2rem] border border-slate-200 bg-slate-50 p-6 text-sm leading-7 text-slate-600 md:p-8">
+            현재 페이지는 브랜드형·판매형 메인페이지 시안입니다. 실제 서비스 단계에서는 상품 상세 페이지, 성분표 섹션, 자주 묻는 질문 관리형 페이지, 후기 상세, 공지사항, 배송 안내, 스마트스토어 연동, 인스타그램 피드 연결까지 확장할 수 있습니다.
+          </div>
+        </section>
+      </main>
+
+      <footer className="border-t border-slate-200 bg-white">
+        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 md:grid-cols-[1.2fr_0.8fr] md:px-6">
+          <div>
+            <div className="flex items-center gap-3">
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-500 text-white">
+                <Leaf className="h-5 w-5" />
+              </div>
+              <div>
+                <div className="font-black">크레의식탁</div>
+                <div className="text-sm text-slate-500">Crested Gecko Liquid Superfood</div>
+              </div>
+            </div>
+            <p className="mt-4 max-w-md text-sm leading-7 text-slate-600">
+              크레스티드 게코를 위한 더 쉬운 급여 경험을 제안하는 브랜드 홈페이지 시안입니다. 간편함, 위생성, 전용 설계를 브랜드 언어로 풀어낸 구조를 반영했습니다.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-6 md:justify-self-end">
+            <div>
+              <div className="font-semibold text-slate-900">메뉴</div>
+              <div className="mt-3 space-y-2 text-sm text-slate-600">
+                <div>브랜드 소개</div>
+                <div>제품 라인업</div>
+                <div>후기</div>
+                <div>문의하기</div>
+              </div>
+            </div>
+            <div>
+              <div className="font-semibold text-slate-900">확장 가능 항목</div>
+              <div className="mt-3 space-y-2 text-sm text-slate-600">
+                <div>스마트스토어 연결</div>
+                <div>인스타그램 연결</div>
+                <div>실제 제품 사진 삽입</div>
+                <div>상세페이지 연결</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
